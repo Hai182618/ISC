@@ -174,11 +174,13 @@
                 </div>
             </a>
         </div>
-        <%
+                <%
             String message = (String) request.getAttribute("MESSAGE");
             if (message == null) message = "";
         %>
         <%= message %>
 
+        <jsp:include page="/user/chatbot.jsp" />
+       
     </body>
 </html>

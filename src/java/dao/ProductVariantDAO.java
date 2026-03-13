@@ -17,7 +17,7 @@ public class ProductVariantDAO {
         System.out.println("[DEBUG] Insert variant: " + variant);
         String sql = "INSERT INTO ProductVariant (ProductID, ColorID, SizeID, Price, Quantity) VALUES (?, ?, ?, ?, ?)";
 
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, variant.getProductID());
 
@@ -44,7 +44,7 @@ public class ProductVariantDAO {
 
     public int getNextAttributeID() throws SQLException, ClassNotFoundException {
         String sql = "SELECT ISNULL(MAX(AttributeID), 0) + 1 FROM ProductVariant";
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql);  ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             if (rs.next()) {
                 return rs.getInt(1);
             }
@@ -54,7 +54,7 @@ public class ProductVariantDAO {
 
     public void deleteByProductID(int productID) throws Exception {
         String sql = "DELETE FROM ProductVariant WHERE ProductID = ?";
-        try ( Connection con = DBUtils.getConnection();  PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DBUtils.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, productID);
             ps.executeUpdate();
         }
@@ -66,9 +66,9 @@ public class ProductVariantDAO {
                 + "FROM ProductVariant pv "
                 + "JOIN Size s ON pv.SizeID = s.SizeID "
                 + "WHERE pv.ProductID = ?";
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, productId);
-            try ( ResultSet rs = ps.executeQuery()) {
+            try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     sizes.add(rs.getString("SizeName"));
                 }
@@ -83,9 +83,9 @@ public class ProductVariantDAO {
                 + "FROM ProductVariant pv "
                 + "JOIN Color c ON pv.ColorID = c.ColorID "
                 + "WHERE pv.ProductID = ?";
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, productId);
-            try ( ResultSet rs = ps.executeQuery()) {
+            try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     colors.add(rs.getString("ColorName"));
                 }
@@ -100,7 +100,7 @@ public class ProductVariantDAO {
                 + "FROM ProductVariant pv "
                 + "LEFT JOIN Color c ON pv.ColorID = c.ColorID "
                 + "LEFT JOIN Size s ON pv.SizeID = s.SizeID";
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql);  ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 ProductVariantDTO variant = new ProductVariantDTO();
                 variant.setAttributeID(rs.getInt("AttributeID"));
@@ -125,9 +125,9 @@ public class ProductVariantDAO {
                 + "LEFT JOIN Color c ON pv.ColorID = c.ColorID "
                 + "LEFT JOIN Size s ON pv.SizeID = s.SizeID "
                 + "WHERE pv.ProductID = ?";
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, productId);
-            try ( ResultSet rs = ps.executeQuery()) {
+            try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     ProductVariantDTO variant = new ProductVariantDTO();
                     variant.setAttributeID(rs.getInt("AttributeID"));
@@ -147,37 +147,54 @@ public class ProductVariantDAO {
 
     public void deleteVariantByID(int attributeID) throws SQLException, ClassNotFoundException {
         String sql = "DELETE FROM ProductVariant WHERE AttributeID=?";
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, attributeID);
             ps.executeUpdate();
         }
     }
 
-    public void updateVariant(ProductVariantDTO variant) throws SQLException, ClassNotFoundException {
-        System.out.println("[DEBUG] Update variant: " + variant);
-        String sql;
-        if (variant.getSizeID() > 0 && variant.getColorID() > 0) {
-            sql = "UPDATE ProductVariant SET ColorID = ?, SizeID = ?, Price = ?, Quantity = ? WHERE AttributeID = ?";
-        } else {
-            sql = "UPDATE ProductVariant SET Price = ?, Quantity = ? WHERE AttributeID = ?";
-        }
+//    public void updateVariant(ProductVariantDTO variant) throws SQLException, ClassNotFoundException {
+//        System.out.println("[DEBUG] Update variant: " + variant);
+//        String sql;
+//        if (variant.getSizeID() > 0 && variant.getColorID() > 0) {
+//            sql = "UPDATE ProductVariant SET ColorID = ?, SizeID = ?, Price = ?, Quantity = ? WHERE AttributeID = ?";
+//        } else {
+//            sql = "UPDATE ProductVariant SET Price = ?, Quantity = ? WHERE AttributeID = ?";
+//        }
+//
+//        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+//            if (variant.getSizeID() > 0 && variant.getColorID() > 0) {
+//                ps.setInt(1, variant.getColorID());
+//                ps.setInt(2, variant.getSizeID());
+//                ps.setDouble(3, variant.getPrice());
+//                ps.setInt(4, variant.getQuantity());
+//                ps.setInt(5, variant.getAttributeID());
+//            } else {
+//                ps.setDouble(1, variant.getPrice());
+//                ps.setInt(2, variant.getQuantity());
+//                ps.setInt(3, variant.getAttributeID());
+//            }
+//            int affected = ps.executeUpdate();
+//            if (affected == 0) {
+//                insertVariant(variant);
+//            }
+//        }
+//    }
+    public boolean updateVariant(ProductVariantDTO v) throws Exception {
 
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
-            if (variant.getSizeID() > 0 && variant.getColorID() > 0) {
-                ps.setInt(1, variant.getColorID());
-                ps.setInt(2, variant.getSizeID());
-                ps.setDouble(3, variant.getPrice());
-                ps.setInt(4, variant.getQuantity());
-                ps.setInt(5, variant.getAttributeID());
-            } else {
-                ps.setDouble(1, variant.getPrice());
-                ps.setInt(2, variant.getQuantity());
-                ps.setInt(3, variant.getAttributeID());
-            }
-            int affected = ps.executeUpdate();
-            if (affected == 0) {
-                insertVariant(variant);
-            }
+        String sql = "UPDATE ProductVariant SET Quantity=?, Price=? WHERE AttributeID=?";
+
+        try (Connection con = DBUtils.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, v.getQuantity());
+            ps.setDouble(2, v.getPrice());
+            ps.setInt(3, v.getAttributeID());
+
+            int rows = ps.executeUpdate();
+
+            System.out.println("Variant updated rows = " + rows);
+
+            return rows > 0;
         }
     }
 
@@ -194,7 +211,7 @@ public class ProductVariantDAO {
         } else {
             sql = "SELECT pv.Quantity FROM ProductVariant pv JOIN Size s ON pv.SizeID = s.SizeID JOIN Color c ON pv.ColorID = c.ColorID WHERE pv.ProductID = ? AND s.SizeName = ? AND c.ColorName = ?";
         }
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, productId);
             if ((sizeName == null || sizeName.isEmpty()) && (colorName == null || colorName.isEmpty())) {
                 // only productId param
@@ -206,7 +223,7 @@ public class ProductVariantDAO {
                 ps.setString(2, sizeName);
                 ps.setString(3, colorName);
             }
-            try ( ResultSet rs = ps.executeQuery()) {
+            try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     quantity = rs.getInt("Quantity");
                 }
@@ -228,7 +245,7 @@ public class ProductVariantDAO {
         } else {
             sql = "SELECT pv.Price FROM ProductVariant pv JOIN Size s ON pv.SizeID = s.SizeID JOIN Color c ON pv.ColorID = c.ColorID WHERE pv.ProductID = ? AND s.SizeName = ? AND c.ColorName = ?";
         }
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, productId);
             if ((sizeName == null || sizeName.isEmpty()) && (colorName == null || colorName.isEmpty())) {
                 // only productId param
@@ -240,7 +257,7 @@ public class ProductVariantDAO {
                 ps.setString(2, sizeName);
                 ps.setString(3, colorName);
             }
-            try ( ResultSet rs = ps.executeQuery()) {
+            try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     price = rs.getDouble("Price");
                 }

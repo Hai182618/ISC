@@ -43,14 +43,14 @@
         </select>
     </div>
     <div class="col-md-3">
-        <label>Year:</label>
-        <select name="yearValue" class="form-select">
-          <option value="all" <%= "all".equals(selectedYear) ? "selected" : "" %>>All</option>
-            <% for (int y = 2023; y <= 2025; y++) { %>
-                <option value="<%= y %>" <%= String.valueOf(y).equals(selectedYear) ? "selected" : "" %>><%= y %></option>
-            <% } %>-->
-        </select>
-    </div>
+    <label>Year:</label>
+    <select name="yearValue" class="form-select">
+        <option value="all" <%= "all".equals(selectedYear) ? "selected" : "" %>>All</option>
+        <% for (int y = 2023; y <= 2026; y++) { %>
+            <option value="<%= y %>" <%= String.valueOf(y).equals(selectedYear) ? "selected" : "" %>><%= y %></option>
+        <% } %>
+    </select>
+</div>
     <div class="col-md-3">
         <label>Category:</label>
         <select name="category" class="form-select">

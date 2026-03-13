@@ -1,11 +1,11 @@
 package controllers;
 
 import dao.ProductVariantDAO;
-import jakarta.servlet.*;
-import jakarta.servlet.http.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
 import java.io.IOException;
 import java.io.PrintWriter;
-import jakarta.servlet.annotation.WebServlet;
+import javax.servlet.annotation.WebServlet;
 
 @WebServlet("/GetPriceByVariantServlet")
 public class GetPriceByVariantServlet extends HttpServlet {

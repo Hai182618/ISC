@@ -57,6 +57,36 @@
         <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans&display=swap" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
         <link rel="stylesheet" type="text/css" href="<%= request.getContextPath() %>/css/category.css">
+
+        <style>
+            .sort-options {
+                margin: 20px 0;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .sort-options form {
+                margin: 0;
+            }
+
+            .sort-label {
+                font-size: 16px;
+                color: #333;
+                white-space: nowrap;
+            }
+
+            .sort-select {
+                padding: 10px 16px;
+                border: 1px solid #ccc;
+                border-radius: 24px;
+                outline: none;
+                min-width: 180px;
+                font-size: 15px;
+                background: #fff;
+                cursor: pointer;
+            }
+        </style>
     </head>
     <body>
 
@@ -116,14 +146,23 @@
                 <!-- Search -->
                 <form class="search-bar" action="<%= request.getContextPath() %>/user/category.jsp" method="get">
                     <input type="hidden" name="category" value="<%= category %>" />
+                    <input type="hidden" name="sort" value="<%= sort %>" />
                     <input type="text" name="keyword" placeholder="Search for products..." value="<%= keyword != null ? keyword : "" %>">
                     <button type="submit"><i class="fa fa-search"></i></button>
                 </form>
 
                 <!-- Sort Options -->
                 <div class="sort-options">
-                    <a href="<%= request.getContextPath() %>/user/category.jsp?category=<%= category %>&sort=asc<%= keyword != null ? "&keyword=" + keyword : "" %>">Sort by Price: Low to High</a>
-                    <a href="<%= request.getContextPath() %>/user/category.jsp?category=<%= category %>&sort=desc<%= keyword != null ? "&keyword=" + keyword : "" %>">Sort by Price: High to Low</a>
+                    <span class="sort-label">Sort by Price:</span>
+                    <form method="get" action="<%= request.getContextPath() %>/user/category.jsp">
+                        <input type="hidden" name="category" value="<%= category != null ? category : "" %>">
+                        <input type="hidden" name="keyword" value="<%= keyword != null ? keyword : "" %>">
+
+                        <select name="sort" onchange="this.form.submit()" class="sort-select">
+                            <option value="asc" <%= "asc".equals(sort) ? "selected" : "" %>>Low to High</option>
+                            <option value="desc" <%= "desc".equals(sort) ? "selected" : "" %>>High to Low</option>
+                        </select>
+                    </form>
                 </div>
 
                 <h2>Category: <%= categoryName %></h2>

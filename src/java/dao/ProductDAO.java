@@ -184,7 +184,9 @@ public class ProductDAO {
         dto.setProductID(rs.getInt("ProductID"));
         dto.setProductName(rs.getString("ProductName"));
         dto.setDescription(rs.getString("Description"));
-        dto.setPrice(Double.parseDouble(PRICE_FORMAT.format(rs.getDouble("Price"))));
+        dto.setPrice(Double.parseDouble(
+        PRICE_FORMAT.format(rs.getDouble("Price")).replace(",", ".")
+));
         dto.setSize(rs.getString("Size"));
         dto.setStock(rs.getInt("Stock"));
         dto.setCateID(rs.getInt("CateID"));
@@ -329,4 +331,19 @@ public class ProductDAO {
         ProductVariantDAO variantDAO = new ProductVariantDAO();
         return variantDAO.getAvailableQuantity(productID, size, color);
     }
+    public boolean updatePriceAndQuantity(int productID, double price, int quantity)
+        throws SQLException, ClassNotFoundException {
+
+    String sql = "UPDATE ProductVariant SET Price = ?, Quantity = ? WHERE ProductID = ?";
+
+    try (Connection conn = DBUtils.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setDouble(1, price);
+        ps.setInt(2, quantity);
+        ps.setInt(3, productID);
+
+        return ps.executeUpdate() > 0;
+    }
+}
 }

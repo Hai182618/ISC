@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Random;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
-import jakarta.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletRequest;
 import java.net.URLEncoder;
 
 /**
@@ -23,8 +23,8 @@ public class Config {
 
     public static String vnp_PayUrl = "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html";
     public static String vnp_ReturnUrl = "http://localhost:8080/ISP392_SUMMIT_SPIRIT/VnpayReturn";
-    public static String vnp_TmnCode = "OCTU5KPU";
-    public static String secretKey = "LS0UQDKCQERRSVYO3DH6NW4KKOJIAYHN";
+    public static String vnp_TmnCode = "3S15RF7K";
+    public static String secretKey = "C3D3SQZN5TY859Z5E1LZ9W4RF7JYQ64A";
     public static String vnp_ApiUrl = "https://sandbox.vnpayment.vn/merchant_webapi/api/transaction";
 
     public static String md5(String message) {

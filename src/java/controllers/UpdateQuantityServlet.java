@@ -3,9 +3,9 @@ package controllers;
 import dao.ProductDAO;
 import dto.CartDTO;
 import dto.UserDTO;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.*;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
 
 import java.io.IOException;
 
